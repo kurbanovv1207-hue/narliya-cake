@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7f5">
+<title>Наталья — домашняя кондитерская</title>
+<style>
+:root{--bg:#fff8f6;--card:#fff;--ink:#382b2b;--muted:#806f6f;--accent:#d86f82;--accent2:#f5d2d8;--line:#f0dfe0;--shadow:0 14px 35px rgba(95,48,55,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input{font:inherit}.wrap{max-width:1100px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,248,246,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:800;font-size:20px}.logo span{color:var(--accent)}
+.nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-size:14px}
+.hero{padding:58px 0 35px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.badge{display:inline-block;padding:8px 12px;border-radius:999px;background:var(--accent2);color:#8d4354;font-weight:700;font-size:13px}
+h1{font-size:clamp(38px,7vw,68px);line-height:.98;margin:18px 0 16px;letter-spacing:-2px}.hero p{font-size:18px;line-height:1.55;color:var(--muted);max-width:600px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:15px;padding:14px 18px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.primary{background:var(--accent);color:white;box-shadow:0 9px 20px rgba(216,111,130,.24)}.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+.hero-card{min-height:330px;border-radius:32px;background:linear-gradient(145deg,#f7d9de,#fff);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;font-size:110px}
+section{padding:35px 0}.section-title{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.section-title h2{font-size:30px;margin:0}.section-title p{margin:0;color:var(--muted)}
+.search{width:100%;padding:15px 17px;border:1px solid var(--line);border-radius:16px;background:white;outline:none;margin-bottom:18px}.search:focus{border-color:var(--accent)}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:12px}.filter{white-space:nowrap;border:1px solid var(--line);background:white;padding:10px 14px;border-radius:999px;cursor:pointer}.filter.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.product{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(80,40,45,.05);transition:.2s}.product:hover{transform:translateY(-3px)}.pic{height:190px;background:linear-gradient(135deg,#ffecef,#fff);display:flex;align-items:center;justify-content:center;font-size:75px}.info{padding:16px}.info h3{margin:0 0 6px}.info p{margin:0 0 13px;color:var(--muted);font-size:14px;line-height:1.4}.price{font-weight:900;font-size:18px}.add{margin-top:12px;width:100%;border:0;background:#382b2b;color:#fff;border-radius:12px;padding:11px;cursor:pointer;font-weight:800}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:white;border:1px solid var(--line);border-radius:20px;padding:20px}.feature b{display:block;margin-bottom:6px}.feature span{color:var(--muted);font-size:14px;line-height:1.4}
+.order{background:#382b2b;color:white;border-radius:28px;padding:28px}.order p{color:#d8c9c9}.order .btn{margin-right:8px;margin-top:6px}
+footer{padding:35px 0 100px;color:var(--muted);font-size:14px}
+.cart{position:fixed;right:16px;bottom:16px;z-index:20;border:0;border-radius:18px;background:var(--accent);color:#fff;padding:14px 18px;font-weight:900;box-shadow:0 14px 30px rgba(216,111,130,.3);cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(40,20,24,.45);z-index:30;padding:20px;align-items:flex-end;justify-content:center}.modal.open{display:flex}.sheet{background:white;width:min(620px,100%);border-radius:26px;padding:22px;max-height:85vh;overflow:auto}.close{float:right;border:0;background:#f7eeee;border-radius:10px;padding:8px;cursor:pointer}.cart-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.empty{color:var(--muted);padding:20px 0}.total{font-size:20px;font-weight:900;margin:18px 0}.small{font-size:12px;color:var(--muted)}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-card{min-height:220px}.grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}.nav a{display:none}.pic{height:150px;font-size:58px}.info{padding:13px}.info h3{font-size:16px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.hero{padding-top:38px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo">Наталья <span>•</span> кондитер</div><nav><a href="#catalog">Каталог</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav></div></header>
+
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div><span class="badge">🕊 Принимаю срочные заказы</span><h1>Сладкие моменты<br>с любовью 🍰</h1><p>Бисквитные и муссовые торты, капкейки, трайфлы, кейпопсы и эскимо. Доставка или самовывоз.</p>
+<div class="actions"><a class="btn primary" href="https://wa.me/79268913001?text=Здравствуйте!%20Хочу%20сделать%20заказ." target="_blank">💬 Заказать в WhatsApp</a><a class="btn secondary" href="#catalog">Посмотреть каталог</a></div></div>
+<div class="hero-card">🎂</div>
+</div></section>
+
+<section id="catalog"><div class="wrap"><div class="section-title"><div><h2>Каталог</h2><p>Выбирай десерт — добавляй в корзину</p></div></div>
+<input id="search" class="search" placeholder="🔎 Поиск: торт, капкейк, трайфл...">
+<div class="filters" id="filters"></div>
+<div class="grid" id="products"></div>
+</div></section>
+
+<section><div class="wrap"><div class="features">
+<div class="feature"><b>🎀 Индивидуально</b><span>Обсудим вкус, оформление и размер под твой праздник.</span></div>
+<div class="feature"><b>⚡ Срочные заказы</b><span>По возможности принимаю срочные заказы — уточняй в WhatsApp.</span></div>
+<div class="feature"><b>🚗 Доставка / самовывоз</b><span>Способ получения согласуем при оформлении заказа.</span></div>
+</div></div></section>
+
+<section id="delivery"><div class="wrap"><div class="order"><h2>Готовы заказать? 🧁</h2><p>Собери корзину или просто напиши мне в WhatsApp. Я помогу подобрать десерт и уточню детали.</p><a class="btn primary" href="https://wa.me/79268913001?text=Здравствуйте!%20Хочу%20оформить%20заказ." target="_blank">Написать Наталье</a></div></div></section>
+</main>
+
+<footer id="contacts"><div class="wrap"><b>🕊 Ваш кондитер Наталья</b><p>WhatsApp: +7 926 891-30-01</p><p>Торты • капкейки • трайфлы • кейпопсы • эскимо</p></div></footer>
+
+<button class="cart" id="cartBtn">🛒 Корзина <span id="count">0</span></button>
+<div class="modal" id="modal"><div class="sheet"><button class="close" id="close">✕</button><h2>Твоя корзина</h2><div id="cartList"></div><div class="total" id="total">Итого: 0 ₽</div><a id="waOrder" class="btn primary" style="width:100%" target="_blank">💬 Отправить заказ в WhatsApp</a><p class="small">Цены в каталоге примерные — перед подтверждением заказа стоимость и детали уточняются.</p></div></div>
+
+<script>
+const phone="79268913001";
+const items=[
+{name:"Торт «Классика»",cat:"Торты",price:2500,emoji:"🎂",desc:"Нежный бисквитный торт на заказ."},
+{name:"Муссовый торт",cat:"Торты",price:3000,emoji:"🍰",desc:"Лёгкий муссовый десерт с красивым оформлением."},
+{name:"Капкейки",cat:"Капкейки",price:1400,emoji:"🧁",desc:"Набор капкейков для праздника."},
+{name:"Трайфлы",cat:"Трайфлы",price:1200,emoji:"🍓",desc:"Порционные десерты с кремом и ягодами."},
+{name:"Кейпопсы",cat:"Кейпопсы",price:1200,emoji:"🍡",desc:"Яркие кейпопсы для сладкого стола."},
+{name:"Эскимо",cat:"Эскимо",price:1400,emoji:"🍦",desc:"Нежные десерты в форме эскимо."},
+{name:"Клубника в шоколаде",cat:"Другое",price:1500,emoji:"🍓",desc:"Свежая клубника в шоколаде."}
+];
+let cart=[];
+const cats=["Все",...new Set(items.map(x=>x.cat))], filters=document.getElementById("filters"), products=document.getElementById("products");
+let active="Все";
+cats.forEach(c=>{let b=document.createElement("button");b.className="filter"+(c==="Все"?" active":"");b.textContent=c;b.onclick=()=>{active=c;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");render()};filters.appendChild(b)});
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const arr=items.filter(x=>(active==="Все"||x.cat===active)&&(x.name+" "+x.cat+" "+x.desc).toLowerCase().includes(q));
+ products.innerHTML=arr.map((x,i)=>`<article class="product"><div class="pic">${x.emoji}</div><div class="info"><h3>${x.name}</h3><p>${x.desc}</p><span class="price">от ${x.price.toLocaleString("ru-RU")} ₽</span><button class="add" onclick="add('${x.name}')">Добавить в корзину</button></div></article>`).join("")||"<p>Ничего не найдено 😔</p>";
+}
+function add(name){cart.push(items.find(x=>x.name===name));update();openModal()}
+function update(){document.getElementById("count").textContent=cart.length;document.getElementById("cartList").innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-row"><span>${x.emoji} ${x.name}</span><b>${x.price.toLocaleString("ru-RU")} ₽ <button onclick="removeItem(${i})" style="border:0;background:none;cursor:pointer">✕</button></b></div>`).join(""):'<div class="empty">Корзина пока пустая.</div>';let total=cart.reduce((s,x)=>s+x.price,0);document.getElementById("total").textContent="Итого: "+total.toLocaleString("ru-RU")+" ₽";let text="Здравствуйте! Хочу заказать:%0A"+cart.map(x=>"• "+x.name+" — "+x.price+" ₽").join("%0A")+"%0A%0AИтого: "+total+" ₽";document.getElementById("waOrder").href=`https://wa.me/${phone}?text=${text}`}
+function removeItem(i){cart.splice(i,1);update()}
+function openModal(){document.getElementById("modal").classList.add("open")}
+document.getElementById("cartBtn").onclick=openModal;document.getElementById("close").onclick=()=>document.getElementById("modal").classList.remove("open");document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")e.target.classList.remove("open")};document.getElementById("search").oninput=render;render();
+</script>
+</body>
+</html>
